@@ -1,4 +1,4 @@
-@defer (on viewport; when footerVisible()) {
+@defer (on viewport) {
   <footer class="border-t border-base-300/60 bg-base-200/40">
     <div class="mx-auto max-w-6xl px-4 py-14">
       <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr]">
@@ -15,23 +15,15 @@
             entre lo técnico y el negocio.
           </p>
           <div class="mt-5 flex items-center gap-1">
-            @defer (on viewport) {
-              @for (s of socials; track s.label) {
-                <a
-                  [href]="s.url"
-                  [attr.aria-label]="s.label"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-ghost btn-circle btn-sm text-base-content/60 hover:text-primary">
-                  <fa-icon [icon]="s.icon"></fa-icon>
-                </a>
-              }
-            } @placeholder {
-              <div class="flex gap-1">
-                @for (s of socials; track s.label) {
-                  <div class="skeleton w-8 h-8 rounded-full"></div>
-                }
-              </div>
+            @for (s of socials; track s.label) {
+              <a
+                [href]="s.url"
+                [attr.aria-label]="s.label"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-ghost btn-circle btn-sm text-base-content/60 hover:text-primary">
+                <fa-icon [icon]="s.icon"></fa-icon>
+              </a>
             }
           </div>
         </div>

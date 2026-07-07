@@ -6,7 +6,10 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
-  
+
+  <!-- LCP: avatar del Hero (ruta lazy). Preload lo baja antes de parsear el bundle. -->
+  <link rel="preload" as="image" href="/images/avatar.webp" fetchpriority="high">
+
   <!-- SEO base (dinámico por ruta en runtime) -->
   <meta name="description" content="Full Stack Developer. Optimización de plataformas, técnicas de renderizado y puente entre lo técnico y el negocio.">
   <meta name="theme-color" content="#0a0a0f">
