@@ -25,12 +25,14 @@
     </div>
 
     <!-- Toggle tema + Menú móvil -->
-    <div class="flex items-center gap-1 ml-auto">
-      <!-- Toggle tema -->
-      <label class="btn btn-ghost btn-circle btn-sm" aria-label="Cambiar tema">
+    <div class="flex items-center gap-2 ml-auto">
+      <!-- Toggle tema mejorado -->
+      <label class="swap swap-rotate px-3 py-2 rounded-lg hover:bg-surface-container transition-colors cursor-pointer" aria-label="Cambiar tema">
         <input type="checkbox" class="theme-controller" value="lumen" />
-        <fa-icon [icon]="faMoon" class="swap-off text-base text-outline"></fa-icon>
-        <fa-icon [icon]="faSun" class="swap-on text-base text-outline"></fa-icon>
+        <!-- Moon icon (dark mode) -->
+        <fa-icon [icon]="faMoon" class="swap-off text-lg text-outline"></fa-icon>
+        <!-- Sun icon (light mode) -->
+        <fa-icon [icon]="faSun" class="swap-on text-lg text-primary"></fa-icon>
       </label>
 
       <!-- Menú móvil -->

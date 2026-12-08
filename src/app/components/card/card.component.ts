@@ -6,8 +6,6 @@ export interface CardConfig {
   title: string;
   description: string;
   tags: string[];
-  link?: string;
-  linkText?: string;
 }
 
 @Component({
@@ -31,32 +29,21 @@ export interface CardConfig {
         </h3>
 
         <!-- Descripción -->
-        <p class="font-radioCanada text-sm text-outline mb-4 flex-1 line-clamp-2 leading-relaxed">
+        <p class="font-radioCanada text-sm text-outline mb-4 flex-1 line-clamp-3 leading-relaxed">
           {{ config.description }}
         </p>
 
         <!-- Stack técnico (separado y destacado) -->
-        <div class="mb-4 pt-4 border-t border-outline-variant">
+        <div class="pt-4 border-t border-outline-variant">
           <p class="font-radioCanada text-xs uppercase tracking-widest text-outline/60 mb-2 font-medium">Stack</p>
           <div class="flex flex-wrap gap-2">
             @for (tag of config.tags; track tag) {
-              <span class="font-firaCode text-xs font-medium px-2.5 py-1 rounded-full bg-primary-container text-primary hover:bg-primary hover:text-white transition-colors">
+              <span class="font-firaCode text-xs font-medium px-2.5 py-1 rounded-full bg-primary-container text-primary">
                 {{ tag }}
               </span>
             }
           </div>
         </div>
-
-        <!-- Link (opcional) -->
-        @if (config.link) {
-          <div class="border-t border-outline-variant pt-4 mt-auto">
-            <a [href]="config.link" target="_blank" rel="noopener noreferrer"
-               class="font-radioCanada text-sm font-medium px-4 py-2 rounded-full bg-primary text-white hover:bg-primary-container transition-colors inline-flex items-center gap-1">
-              {{ config.linkText || 'Ver más' }}
-              <span>→</span>
-            </a>
-          </div>
-        }
       </div>
     </div>
   `,

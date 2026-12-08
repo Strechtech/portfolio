@@ -4,34 +4,23 @@
 
   <div class="mx-auto max-w-7xl">
     <!-- Header -->
-    <div class="mb-16">
+    <div class="mb-20">
       <p class="flex items-center gap-2 font-radioCanada text-sm font-medium uppercase tracking-widest text-primary mb-4">
         <fa-icon [icon]="faFolderOpen" class="text-lg"></fa-icon>
         Proyectos & Arquitectura
       </p>
       <h1 class="font-redHatText text-5xl sm:text-6xl lg:text-7xl font-bold text-primary mb-4">
-        Trabajos seleccionados
+        Trabajos desarrollados
       </h1>
       <p class="font-radioCanada text-base text-outline max-w-2xl leading-relaxed">
         Proyectos que demuestran especialización en full stack, optimización de performance, arquitectura escalable y traducción técnica a nivel de negocio.
       </p>
     </div>
 
-    <!-- Chips filtro (sin label separado) -->
-    <div class="mb-12 flex flex-wrap gap-2">
-      @for (filter of allFilters(); track filter) {
-        <app-chip
-          [label]="filter"
-          [selected]="activeFilter() === filter"
-          (selectedChange)="onFilterChange(filter)">
-        </app-chip>
-      }
-    </div>
-
-    <!-- Grid de proyectos 3x3 -->
+    <!-- Grid de proyectos 3x3 (sin filtros) -->
     <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       @for (p of filteredProjects(); track p.name) {
-        <app-card [config]="{ image: p.image, title: p.name, description: p.description, tags: p.tags, link: p.url || p.repo, linkText: p.url ? 'Ver demo' : 'Ver código' }"></app-card>
+        <app-card [config]="{ image: p.image, title: p.name, description: p.description, tags: p.tags }"></app-card>
       }
     </div>
   </div>
