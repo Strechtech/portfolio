@@ -16,19 +16,19 @@ export interface CardConfig {
   imports: [CommonModule],
   template: `
     <div [class]="getCardClass()">
-      <!-- Imagen (opcional) -->
+      <!-- Imagen ARRIBA (opcional) -->
       @if (config.image) {
-        <div class="mb-4 h-40 w-full overflow-hidden rounded-[12px] bg-surface-container">
+        <div class="mb-0 h-48 w-full overflow-hidden rounded-t-[12px] bg-surface-container -mx-5 -mt-5 mb-5">
           <img [src]="config.image" [alt]="config.title" class="h-full w-full object-cover">
         </div>
       }
 
       <!-- Contenido -->
-      <div class="flex-1">
-        <h3 class="font-redHatText text-xl font-bold text-primary mb-2">
+      <div class="flex-1 flex flex-col">
+        <h3 class="font-redHatText text-lg font-bold text-primary mb-2">
           {{ config.title }}
         </h3>
-        <p class="font-radioCanada text-base text-outline mb-4 line-clamp-3">
+        <p class="font-radioCanada text-sm text-outline mb-4 flex-1 line-clamp-2">
           {{ config.description }}
         </p>
 
@@ -40,17 +40,17 @@ export interface CardConfig {
             </span>
           }
         </div>
-      </div>
 
-      <!-- Link (opcional) -->
-      @if (config.link) {
-        <div class="border-t border-outline-variant pt-4">
-          <a [href]="config.link" target="_blank" rel="noopener noreferrer"
-             class="font-radioCanada text-sm font-medium text-primary hover:text-secondary transition-colors">
-            {{ config.linkText || 'Ver más' }} →
-          </a>
-        </div>
-      }
+        <!-- Link (opcional) -->
+        @if (config.link) {
+          <div class="border-t border-outline-variant pt-4 mt-auto">
+            <a [href]="config.link" target="_blank" rel="noopener noreferrer"
+               class="font-radioCanada text-sm font-medium text-primary hover:text-secondary transition-colors">
+              {{ config.linkText || 'Ver más' }} →
+            </a>
+          </div>
+        }
+      </div>
     </div>
   `,
 })
@@ -58,6 +58,6 @@ export class CardComponent {
   @Input() config!: CardConfig;
 
   getCardClass(): string {
-    return 'flex flex-col rounded-[12px] border border-outline-variant bg-surface p-5 hover:border-primary transition-all duration-300';
+    return 'flex flex-col rounded-[12px] border border-outline-variant bg-surface hover:border-primary transition-all duration-300 overflow-hidden';
   }
 }

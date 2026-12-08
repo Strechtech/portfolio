@@ -18,7 +18,6 @@ export class Footer {
   protected readonly links = [
     { label: 'Inicio', route: '/' },
     { label: 'Proyectos', route: '/proyectos' },
-    { label: 'Sobre mí', route: '/about' },
-    { label: 'Contacto', route: '/contact' },
+    { label: 'Skills', route: '/skills' },
   ];
 }

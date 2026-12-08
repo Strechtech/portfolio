@@ -3,9 +3,12 @@ import { RouterLink } from '@angular/router';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import {
   faArrowRight,
+  faChalkboardUser,
   faCircle,
+  faComments,
   faEnvelope,
   faLayerGroup,
+  faBolt,
 } from '@fortawesome/free-solid-svg-icons';
 import { HERO_STACK, SOCIAL_LINKS } from '../../data/portfolio';
 
@@ -24,6 +27,9 @@ export class Hero {
   protected readonly faCircle = faCircle;
   protected readonly faEnvelope = faEnvelope;
   protected readonly faLayerGroup = faLayerGroup;
+  protected readonly faBolt = faBolt;
+  protected readonly faComments = faComments;
+  protected readonly faChalkboardUser = faChalkboardUser;
 
   // Stack mostrado sobre el avatar: iconos devicon, label visible al hover.
   protected readonly stack = HERO_STACK;

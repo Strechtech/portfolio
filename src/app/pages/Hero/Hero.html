@@ -1,11 +1,11 @@
-<section class="relative isolate overflow-hidden bg-surface min-h-[calc(100vh-4rem)] flex items-center px-4 sm:px-6">
+<section class="relative isolate overflow-hidden bg-surface px-4 sm:px-6 py-20 lg:py-28">
   <div class="bg-grid absolute inset-0 -z-10"></div>
   <div class="glow-blob -z-10 -top-20 -left-10 size-96 bg-primary opacity-20"></div>
   <div class="glow-blob -z-10 top-1/3 -right-10 size-80 bg-secondary opacity-10"></div>
 
-  <div class="mx-auto w-full max-w-6xl py-20 lg:py-28">
-    <div class="grid gap-8 lg:gap-16 lg:grid-cols-2 lg:items-center">
-
+  <div class="mx-auto w-full max-w-6xl">
+    <!-- Intro + Avatar -->
+    <div class="grid gap-8 lg:gap-16 lg:grid-cols-2 lg:items-center mb-20">
       <!-- Contenido texto -->
       <div class="space-y-8">
         <div>
@@ -18,7 +18,7 @@
         </div>
 
         <!-- CTAs -->
-        <div class="flex flex-col sm:flex-row gap-4 mb-12">
+        <div class="flex flex-col sm:flex-row gap-4">
           <a routerLink="/proyectos" class="px-6 py-3 rounded-full bg-primary text-white font-radioCanada font-medium hover:bg-primary-container transition-colors text-center">
             Ver proyectos
             <fa-icon [icon]="faArrowRight" class="ml-2"></fa-icon>
@@ -66,6 +66,39 @@
               <i class="text-lg sm:text-xl lg:text-2xl {{ s.icon }}" [style.color]="s.color"></i>
             </span>
           }
+        </div>
+      </div>
+    </div>
+
+    <!-- About Highlights -->
+    <div class="border-t border-outline-variant pt-20">
+      <h2 class="font-radioCanada text-xs font-medium uppercase tracking-wider text-outline mb-12">
+        Cómo trabajo
+      </h2>
+
+      <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="rounded-[12px] border border-outline-variant bg-surface-container p-6 hover:border-primary transition-colors duration-300">
+          <div class="grid size-12 place-items-center rounded-[8px] bg-primary text-white mb-4">
+            <fa-icon [icon]="faBolt" class="text-lg"></fa-icon>
+          </div>
+          <h3 class="font-redHatText font-bold text-primary mb-2">Optimización</h3>
+          <p class="font-radioCanada text-sm leading-relaxed text-outline">Adoro optimizar plataformas y diseñar técnicas avanzadas de renderizado de componentes para llegar a la mejor solución.</p>
+        </div>
+
+        <div class="rounded-[12px] border border-outline-variant bg-surface-container p-6 hover:border-primary transition-colors duration-300">
+          <div class="grid size-12 place-items-center rounded-[8px] bg-primary text-white mb-4">
+            <fa-icon [icon]="faComments" class="text-lg"></fa-icon>
+          </div>
+          <h3 class="font-redHatText font-bold text-primary mb-2">Técnico → Negocio</h3>
+          <p class="font-radioCanada text-sm leading-relaxed text-outline">Mi experiencia pedagógica me permite interpretar el lenguaje técnico al lenguaje de negocio.</p>
+        </div>
+
+        <div class="rounded-[12px] border border-outline-variant bg-surface-container p-6 hover:border-primary transition-colors duration-300">
+          <div class="grid size-12 place-items-center rounded-[8px] bg-primary text-white mb-4">
+            <fa-icon [icon]="faChalkboardUser" class="text-lg"></fa-icon>
+          </div>
+          <h3 class="font-redHatText font-bold text-primary mb-2">Liderazgo</h3>
+          <p class="font-radioCanada text-sm leading-relaxed text-outline">Guío y capacito al equipo de desarrollo en cada actividad dentro del proyecto.</p>
         </div>
       </div>
     </div>
