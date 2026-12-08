@@ -89,46 +89,53 @@ export interface Project {
   name: string;
   description: string;
   tags: string[];
+  image?: string; // imagen del proyecto
   url?: string; // demo / sitio
   repo?: string; // repositorio
 }
 
-// TODO: reemplazar con tus proyectos reales (nombre, descripción, tags, links).
+// TODO: reemplazar imágenes con capturas reales de tus proyectos.
 export const PROJECTS: Project[] = [
-{
+  {
     name: 'Geoportal Institucional - VLIRUOS',
     description:
       'Optimización de renderizado de componentes geoespaciales. Reducción de tiempo de carga de 5s → 1.2s mediante lazy loading, memoización y gestión eficiente de estados en Mapbox.',
+    image: 'https://images.unsplash.com/photo-1526374965328-7f5ae4e8e90f?w=600&h=400&fit=crop',
     tags: ['Angular', 'TypeScript', 'Tailwind CSS', 'Nest.js', 'Mapbox'],
   },
   {
     name: 'API REST + Autenticación',
     description:
       'Backend robusto con autenticación JWT, consultas dinámicas, validación de entrada y control de acceso. Testing con Postman en escenarios multi-usuario.',
+    image: 'https://images.unsplash.com/photo-1555066931-4365d440a150?w=600&h=400&fit=crop',
     tags: ['MongoDB', 'Node.js', 'Docker', 'TypeScript', 'Nest.js'],
   },
   {
     name: 'Smart Contract dApp Agrícola',
     description:
       'Plataforma Web3 para trazabilidad inmutable de cosechas en la Amazonía ecuatoriana. Contratos en Ethereum (testnet Sepolia), almacenamiento descentralizado en IPFS e interfaz amigable para usuarios sin experiencia en blockchain.',
+    image: 'https://images.unsplash.com/photo-1639762681033-6461854556c7?w=600&h=400&fit=crop',
     tags: ['Solidity', 'Web3.js', 'IPFS', 'React', 'Vite', 'Tailwind CSS'],
   },
   {
     name: 'Cacao_crops',
     description:
       'Plataforma institucional con agentes IA (OpenAI API) para análisis y síntesis de reportes de calidad de parcelas. Stack: React + Vite, Supabase, Cloudflare Workers, Python (análisis de datos a escala).',
+    image: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&h=400&fit=crop',
     tags: ['React', 'Vite', 'Tailwind CSS', 'OpenAI', 'Supabase', 'Cloudflare', 'Python'],
   },
   {
     name: 'Pawly',
     description: '[Demo público - descripción por definir]',
+    image: 'https://images.unsplash.com/photo-1512941691920-25bda36dc643?w=600&h=400&fit=crop',
     tags: ['Demo', 'Proyecto Público', 'Mobile'],
     url: '#',
-    repo: '#', // Reemplazar con URL de descarga APK
+    repo: '#',
   },
   {
     name: 'KIRU Analytics',
     description: '[En desarrollo - descripción por definir]',
+    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop',
     tags: ['Desarrollo', 'Analytics', 'Privado'],
   },
 ];

@@ -28,10 +28,10 @@
       }
     </div>
 
-    <!-- Grid de proyectos -->
+    <!-- Grid de proyectos 3x3 -->
     <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 mb-16">
       @for (p of filteredProjects(); track p.name) {
-        <app-card [config]="{ title: p.name, description: p.description, tags: p.tags, link: p.url || p.repo, linkText: p.url ? 'Ver demo' : 'Ver repo' }"></app-card>
+        <app-card [config]="{ image: p.image, title: p.name, description: p.description, tags: p.tags, link: p.url || p.repo, linkText: p.url ? 'Ver demo' : 'Ver repo' }"></app-card>
       }
     </div>
 
