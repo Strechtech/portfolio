@@ -29,6 +29,7 @@ export class Navbar {
     { label: 'Inicio', route: '/' },
     { label: 'Proyectos', route: '/proyectos' },
     { label: 'Skills', route: '/skills' },
+    { label: 'Certificaciones', route: '/certificaciones' },
   ];
 
   protected readonly query = signal('');

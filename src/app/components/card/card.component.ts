@@ -51,7 +51,7 @@ export interface CardConfig {
         @if (config.link) {
           <div class="border-t border-outline-variant pt-4 mt-auto">
             <a [href]="config.link" target="_blank" rel="noopener noreferrer"
-               class="font-radioCanada text-sm font-medium text-primary hover:text-primary-container transition-colors inline-flex items-center gap-1">
+               class="font-radioCanada text-sm font-medium px-4 py-2 rounded-full bg-primary text-white hover:bg-primary-container transition-colors inline-flex items-center gap-1">
               {{ config.linkText || 'Ver más' }}
               <span>→</span>
             </a>

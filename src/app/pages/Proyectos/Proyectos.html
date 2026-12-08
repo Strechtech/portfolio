@@ -17,18 +17,15 @@
       </p>
     </div>
 
-    <!-- Filtros de stack -->
-    <div class="mb-12 pb-8 border-b border-outline-variant">
-      <p class="font-radioCanada text-xs uppercase tracking-widest text-outline/60 mb-4 font-medium">Filtrar por stack</p>
-      <div class="flex flex-wrap gap-2">
-        @for (filter of allFilters(); track filter) {
-          <app-chip
-            [label]="filter"
-            [selected]="activeFilter() === filter"
-            (selectedChange)="onFilterChange(filter)">
-          </app-chip>
-        }
-      </div>
+    <!-- Chips filtro (sin label separado) -->
+    <div class="mb-12 flex flex-wrap gap-2">
+      @for (filter of allFilters(); track filter) {
+        <app-chip
+          [label]="filter"
+          [selected]="activeFilter() === filter"
+          (selectedChange)="onFilterChange(filter)">
+        </app-chip>
+      }
     </div>
 
     <!-- Grid de proyectos 3x3 -->
