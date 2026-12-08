@@ -13,10 +13,10 @@ export const VISUAL_EFFECTS = {
 
   // Transitions
   transitions: {
-    fast: 'transition-all duration-150',
-    normal: 'transition-all duration-300',
-    slow: 'transition-all duration-500',
-    slowest: 'transition-all duration-700',
+    fast: 'transition-all duration-100',
+    normal: 'transition-all duration-200',
+    slow: 'transition-all duration-300',
+    slowest: 'transition-all duration-500',
   },
 
   // Blur effects
@@ -31,15 +31,15 @@ export const VISUAL_EFFECTS = {
 
   // Scale/Transform
   scale: {
-    hover: 'group-hover:scale-105 transition-transform duration-300',
-    hoverSmall: 'group-hover:scale-110 transition-transform duration-300',
-    lift: 'hover:translate-y-[-4px] transition-all duration-300',
+    hover: 'group-hover:scale-105 transition-transform duration-200',
+    hoverSmall: 'group-hover:scale-110 transition-transform duration-200',
+    lift: 'hover:translate-y-[-4px] transition-all duration-200',
   },
 
   // Opacity
   opacity: {
-    ghost: 'opacity-0 group-hover:opacity-100 transition-opacity duration-300',
-    fade: 'opacity-60 hover:opacity-100 transition-opacity duration-200',
+    ghost: 'opacity-0 group-hover:opacity-100 transition-opacity duration-200',
+    fade: 'opacity-60 hover:opacity-100 transition-opacity duration-150',
   },
 
   // Gradient backgrounds
@@ -77,9 +77,9 @@ export const EFFECT_CLASSES = {
   cardCertificate: 'rounded-2xl border-2 border-amber-200/40 bg-gradient-to-br from-amber-50/95 via-yellow-50/90 to-orange-50/85 shadow-lg hover:shadow-2xl transition-all duration-300',
 
   // Hover states
-  hoverLift: 'hover:translate-y-[-2px] transition-transform duration-300',
-  hoverGlow: 'hover:shadow-lg transition-shadow duration-300',
-  hoverScale: 'hover:scale-105 transition-transform duration-300',
+  hoverLift: 'hover:translate-y-[-2px] transition-transform duration-200',
+  hoverGlow: 'hover:shadow-lg transition-shadow duration-200',
+  hoverScale: 'hover:scale-105 transition-transform duration-200',
 
   // Backdrop
   backdropBlur: 'backdrop-blur-sm',

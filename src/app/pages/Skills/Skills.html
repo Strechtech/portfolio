@@ -4,28 +4,17 @@
 
   <div class="mx-auto max-w-6xl">
     <!-- Header -->
-    <div class="flex items-center justify-between gap-4 mb-16">
-      <div>
-        <p class="flex items-center gap-2 font-radioCanada text-sm font-medium uppercase tracking-widest text-primary mb-4">
-          <fa-icon [icon]="faLayerGroup"></fa-icon>
-          Skills
-        </p>
-        <h1 class="font-redHatText text-4xl sm:text-5xl lg:text-6xl font-bold text-primary mb-4">
-          Stack y <span class="text-gradient">tecnologías</span> por área
-        </h1>
-        <p class="font-radioCanada text-base text-outline max-w-xl leading-relaxed">
-          Herramientas con las que diseño, construyo y optimizo de extremo a extremo.
-        </p>
-      </div>
-      <!-- GitHub Profile Link -->
-      <a
-        href="https://github.com/Strechtech"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="hidden sm:flex items-center gap-2 px-4 py-2 rounded-lg bg-surface-container border border-outline-variant hover:bg-primary hover:text-white hover:border-primary transition-all duration-300 font-radioCanada text-sm font-medium text-outline">
-        <fa-icon [icon]="faGithub" class="text-lg"></fa-icon>
-        <span>Perfil</span>
-      </a>
+    <div class="mb-16">
+      <p class="flex items-center gap-2 font-radioCanada text-sm font-medium uppercase tracking-widest text-primary mb-4">
+        <fa-icon [icon]="faLayerGroup"></fa-icon>
+        Skills
+      </p>
+      <h1 class="font-redHatText text-4xl sm:text-5xl lg:text-6xl font-bold text-primary mb-4">
+        Stack y <span class="text-gradient">tecnologías</span> por área
+      </h1>
+      <p class="font-radioCanada text-base text-outline max-w-xl leading-relaxed">
+        Herramientas con las que diseño, construyo y optimizo de extremo a extremo.
+      </p>
     </div>
 
     <!-- Skills Grid -->
@@ -33,7 +22,7 @@
       @for (g of groups; track g.category) {
         <div
           [id]="g.category.toLowerCase()"
-          class="rounded-xl border border-outline-variant bg-surface-container p-6 shadow-sm hover:shadow-md hover:border-primary transition-all duration-300 scroll-mt-24">
+          class="rounded-xl border border-outline-variant bg-surface-container p-6 shadow-sm scroll-mt-24">
           <div class="flex items-center gap-3 mb-5">
             <span class="grid size-12 place-items-center rounded-[8px] bg-primary text-white">
               <fa-icon [icon]="g.icon" class="text-lg"></fa-icon>
@@ -42,7 +31,7 @@
           </div>
           <div class="flex flex-wrap gap-2">
             @for (item of g.items; track item) {
-              <span class="font-firaCode rounded-full border border-outline-variant bg-surface px-3 py-1.5 text-xs font-medium text-outline hover:border-primary hover:text-primary hover:bg-primary-container transition-all duration-200">
+              <span class="font-firaCode rounded-full border border-outline-variant bg-surface px-3 py-1.5 text-xs font-medium text-outline">
                 {{ item }}
               </span>
             }
@@ -58,7 +47,7 @@
           Explora mis proyectos implementando estas tecnologías
         </p>
       </div>
-      <a routerLink="/proyectos" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-white font-radioCanada font-medium hover:bg-primary-container transition-colors">
+      <a routerLink="/proyectos" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-white font-radioCanada font-medium">
         Ver proyectos
         <fa-icon [icon]="faArrowRight"></fa-icon>
       </a>

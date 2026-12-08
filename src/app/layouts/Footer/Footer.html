@@ -4,7 +4,7 @@
       <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr]">
         <!-- Marca -->
         <div>
-          <a routerLink="/" class="flex items-center gap-2 font-redHatText text-lg font-bold text-primary hover:text-primary-container transition-colors" aria-label="Ir a inicio">
+          <a routerLink="/" class="flex items-center gap-2 font-redHatText text-lg font-bold text-primary" aria-label="Ir a inicio">
             <span class="grid size-8 place-items-center rounded-[8px] bg-primary text-white">
               <fa-icon [icon]="faCode"></fa-icon>
             </span>
@@ -20,7 +20,7 @@
                 [attr.aria-label]="s.label"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="grid size-10 place-items-center rounded-full border border-outline-variant text-outline hover:text-primary hover:border-primary transition-colors">
+                class="grid size-10 place-items-center rounded-full border border-outline-variant text-outline">
                 <fa-icon [icon]="s.icon" class="text-base"></fa-icon>
               </a>
             }
@@ -33,7 +33,7 @@
             Navegación
           </h2>
           @for (l of links; track l.route) {
-            <a [routerLink]="l.route" class="font-radioCanada text-sm text-outline hover:text-primary transition-colors">
+            <a [routerLink]="l.route" class="font-radioCanada text-sm text-outline">
               {{ l.label }}
             </a>
           }
@@ -44,9 +44,9 @@
           <h2 class="font-radioCanada text-xs font-medium uppercase tracking-wider text-outline">
             Recursos
           </h2>
-          <a href="#" class="font-radioCanada text-sm text-outline hover:text-primary transition-colors">GitHub</a>
-          <a href="#" class="font-radioCanada text-sm text-outline hover:text-primary transition-colors">LinkedIn</a>
-          <a href="#" class="font-radioCanada text-sm text-outline hover:text-primary transition-colors">Email</a>
+          <a href="#" class="font-radioCanada text-sm text-outline">GitHub</a>
+          <a href="#" class="font-radioCanada text-sm text-outline">LinkedIn</a>
+          <a href="#" class="font-radioCanada text-sm text-outline">Email</a>
         </nav>
       </div>
 

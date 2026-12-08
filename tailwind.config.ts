@@ -4,6 +4,7 @@ export default {
   content: [
     './src/**/*.{html,ts}',
   ],
+  darkMode: ['selector', '[data-theme="dark"]'],
   theme: {
     extend: {
       // Colores personalizados Figma
@@ -103,5 +104,6 @@ export default {
     utils: true,
     logs: true,
     themeRoot: ':root',
+    themes: ['light', 'dark'],
   },
 } satisfies Config;

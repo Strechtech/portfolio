@@ -1,10 +1,10 @@
 <nav class="sticky top-0 z-50 border-b border-outline-variant bg-surface/95 backdrop-blur px-4 sm:px-6 py-3 shadow-sm">
-  <div class="mx-auto max-w-7xl flex items-center justify-between">
+  <div class="mx-auto max-w-7xl flex items-center justify-center gap-8">
 
-    <!-- Logo -->
+    <!-- Logo izquierda -->
     <a
       routerLink="/"
-      class="flex items-center gap-2 font-redHatText font-bold text-base sm:text-lg text-primary hover:text-primary-container transition-colors shrink-0"
+      class="absolute left-4 sm:left-6 flex items-center gap-2 font-redHatText font-bold text-base sm:text-lg text-primary shrink-0"
       aria-label="Ir a inicio">
       <span class="grid size-8 place-items-center rounded-[8px] bg-primary text-white">
         <fa-icon [icon]="faCode" class="text-sm"></fa-icon>
@@ -12,26 +12,24 @@
       <span class="hidden sm:inline text-sm">Strechtech</span>
     </a>
 
-    <!-- Nav links desktop -->
+    <!-- Nav links centrado desktop -->
     <div class="hidden lg:flex items-center gap-1">
       @for (l of links; track l.route) {
         <a
           [routerLink]="l.route"
           [routerLinkActive]="'bg-primary/10 text-primary font-semibold'"
           [routerLinkActiveOptions]="{ exact: l.route === '/' }"
-          class="font-radioCanada text-sm text-outline/80 hover:text-primary px-3 py-2 rounded-lg transition-all duration-200"
+          class="font-radioCanada text-sm text-outline/80 px-3 py-2 rounded-lg duration-200"
         >{{ l.label }}</a>
       }
     </div>
 
-    <!-- Toggle tema + Menú móvil -->
-    <div class="flex items-center gap-2 ml-auto">
-      <!-- Toggle tema mejorado -->
-      <label class="swap swap-rotate px-3 py-2 rounded-lg hover:bg-surface-container transition-colors cursor-pointer" aria-label="Cambiar tema">
-        <input type="checkbox" class="theme-controller" value="lumen" />
-        <!-- Moon icon (dark mode) -->
+    <!-- Toggle tema + Menú móvil derecha -->
+    <div class="absolute right-4 sm:right-6 flex items-center gap-2">
+      <!-- Toggle tema -->
+      <label class="swap swap-rotate px-2 py-1 rounded-lg cursor-pointer" aria-label="Cambiar tema">
+        <input type="checkbox" [checked]="darkMode()" (change)="toggleTheme()" />
         <fa-icon [icon]="faMoon" class="swap-off text-lg text-outline"></fa-icon>
-        <!-- Sun icon (light mode) -->
         <fa-icon [icon]="faSun" class="swap-on text-lg text-primary"></fa-icon>
       </label>
 

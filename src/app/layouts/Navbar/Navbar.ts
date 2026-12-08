@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal, effect } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import {
@@ -22,7 +22,7 @@ export class Navbar {
   protected readonly faMagnifyingGlass = faMagnifyingGlass;
   protected readonly faSun = faSun;
   protected readonly faMoon = faMoon;
-  
+
   protected readonly socials = SOCIAL_LINKS.slice(0, 2);
 
   protected readonly links = [
@@ -33,6 +33,7 @@ export class Navbar {
   ];
 
   protected readonly query = signal('');
+  protected readonly darkMode = signal(false);
 
   protected readonly results = computed<SearchEntry[]>(() => {
     const q = this.query().trim().toLowerCase();
@@ -42,7 +43,33 @@ export class Navbar {
     ).slice(0, 8);
   });
 
-  constructor(private readonly router: Router) {}
+  constructor(private readonly router: Router) {
+    this.initTheme();
+    effect(() => {
+      this.applyTheme(this.darkMode());
+    });
+  }
+
+  private initTheme(): void {
+    const saved = localStorage.getItem('theme');
+    const isDark = saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    this.darkMode.set(isDark);
+  }
+
+  private applyTheme(isDark: boolean): void {
+    const html = document.documentElement;
+    if (isDark) {
+      html.setAttribute('data-theme', 'dark');
+      localStorage.setItem('theme', 'dark');
+    } else {
+      html.setAttribute('data-theme', 'light');
+      localStorage.setItem('theme', 'light');
+    }
+  }
+
+  protected toggleTheme(): void {
+    this.darkMode.update(v => !v);
+  }
 
   protected onInput(value: string): void {
     this.query.set(value);

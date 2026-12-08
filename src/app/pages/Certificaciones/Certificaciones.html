@@ -16,9 +16,9 @@
     </p>
 
     <!-- Certificados Grid -->
-    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:grid-cols-4 mb-16">
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 mb-16">
       @for (c of certs; track c.name + c.year) {
-        <div class="group rounded-[12px] border border-outline-variant bg-surface-container p-6 shadow-sm hover:shadow-md hover:border-primary transition-all duration-300">
+        <div class="relative rounded-[12px] border border-outline-variant bg-surface-container p-6 shadow-sm">
           <!-- Icon -->
           <div class="mb-4 flex justify-center">
             <div class="grid size-12 place-items-center rounded-[8px] bg-primary text-white">
@@ -52,7 +52,7 @@
               [href]="c.url"
               target="_blank"
               rel="noopener noreferrer"
-              class="absolute top-4 right-4 grid size-8 place-items-center rounded-full bg-primary/10 text-primary opacity-0 group-hover:opacity-100 transition-all hover:bg-primary hover:text-white"
+              class="absolute top-4 right-4 grid size-8 place-items-center rounded-full bg-primary/10 text-primary"
               aria-label="Ver credencial completa">
               <fa-icon [icon]="faArrowUpRightFromSquare" class="text-xs"></fa-icon>
             </a>
@@ -87,7 +87,7 @@
       <p class="font-radioCanada text-base text-outline/80 mb-6 max-w-md mx-auto">
         Cuéntame tu proyecto y veamos cómo llevarlo a la mejor solución.
       </p>
-      <a [href]="contactUrl" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-white font-radioCanada font-medium hover:bg-primary-container transition-colors">
+      <a [href]="contactUrl" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-white font-radioCanada font-medium">
         <fa-icon [icon]="faEnvelope"></fa-icon>
         Contactar
       </a>
