@@ -29,16 +29,16 @@ export interface CardConfig {
         </h3>
 
         <!-- Descripción -->
-        <p class="font-radioCanada text-sm text-outline mb-4 flex-1 line-clamp-3 leading-relaxed">
+        <p class="font-radioCanada text-sm text-outline mb-4 flex-1 line-clamp-3 leading-relaxed font-medium">
           {{ config.description }}
         </p>
 
         <!-- Stack técnico (separado y destacado) -->
         <div class="pt-4 border-t border-outline-variant">
-          <p class="font-radioCanada text-xs uppercase tracking-widest text-outline/60 mb-2 font-medium">Stack</p>
+          <p class="font-radioCanada text-xs uppercase tracking-widest text-outline mb-3 font-semibold">Stack</p>
           <div class="flex flex-wrap gap-2">
             @for (tag of config.tags; track tag) {
-              <span class="font-firaCode text-xs font-medium px-2.5 py-1 rounded-full bg-primary-container text-primary">
+              <span class="font-firaCode text-xs font-medium px-2.5 py-1 rounded-full bg-primary text-white hover:bg-primary-container transition-colors">
                 {{ tag }}
               </span>
             }
@@ -52,6 +52,6 @@ export class CardComponent {
   @Input() config!: CardConfig;
 
   getCardClass(): string {
-    return 'flex flex-col rounded-[12px] border border-outline-variant bg-surface shadow-sm hover:shadow-md hover:border-primary transition-all duration-300 overflow-hidden';
+    return 'flex flex-col rounded-[12px] border border-outline-variant bg-surface-container shadow-sm hover:shadow-md hover:border-primary transition-all duration-300 overflow-hidden';
   }
 }
