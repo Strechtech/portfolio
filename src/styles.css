@@ -1,14 +1,45 @@
 @import "tailwindcss";
-@import "@fontsource-variable/geist/index.css";
 @plugin "daisyui";
 
 /* ──────────────────────────────────────────────────────────────
-   Design tokens
+   Design tokens Figma - Material Design 3
    ────────────────────────────────────────────────────────────── */
 @theme {
-  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  /* Fuentes Figma */
+  --font-sans: "Radio Canada Big", "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Red Hat Text", sans-serif;
+  --font-mono: "Fira Code", monospace;
 
-  /* Easing curvas refinadas para micro-interacciones */
+  /* Colores Primarios */
+  --color-primary: #3625CD;
+  --color-primary-container: #5046E5;
+  --color-on-primary: #FFFFFF;
+
+  /* Colores Secundarios */
+  --color-secondary: #006A61;
+  --color-secondary-container: #8BF2E4;
+  --color-on-secondary: #FFFFFF;
+
+  /* Colores Terciarios */
+  --color-tertiary: #7E3000;
+  --color-tertiary-container: #FFB58B;
+  --color-on-tertiary: #FFFFFF;
+
+  /* Superficie */
+  --color-surface: #FCF8FF;
+  --color-surface-container: #F0ECF9;
+  --color-surface-variant: #EEE9F2;
+
+  /* Contornos */
+  --color-outline: #777587;
+  --color-outline-variant: #C7C4D8;
+
+  /* Estados */
+  --color-success: #15803D;
+  --color-error: #BA1A1A;
+  --color-warning: #FFA500;
+
+  /* Easing curvas refinadas */
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 }
 

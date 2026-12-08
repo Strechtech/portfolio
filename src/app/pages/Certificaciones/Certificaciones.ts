@@ -1,5 +1,5 @@
 // COMPONENTE ENCARGADO DE MOSTRAR LA LISTA DE CERTIFICACIONES
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { faArrowUpRightFromSquare } from '@fortawesome/free-solid-svg-icons';
 import { faEnvelope } from '@fortawesome/free-solid-svg-icons';
@@ -16,6 +16,12 @@ export class Certificaciones {
   protected readonly certIcon = CERT_ICON;
   protected readonly faArrowUpRightFromSquare = faArrowUpRightFromSquare;
   protected readonly faEnvelope = faEnvelope;
+  protected readonly currentYear = new Date().getFullYear();
+
+  // Estadísticas calculadas
+  protected readonly uniqueIssuers = new Set(this.certs.map((c) => c.issuer)).size;
+  protected readonly yearsOfTraining = this.currentYear - Math.min(...this.certs.map((c) => parseInt(c.year)));
+
   // Email para el CTA de contacto (cierre del flujo).
   protected readonly contactUrl = SOCIAL_LINKS.find((s) => s.label === 'Email')?.url ?? '#';
 }

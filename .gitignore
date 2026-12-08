@@ -1,17 +1,31 @@
 # See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
 
-# Compiled output
+# ============================================================================
+# COMPILED OUTPUT
+# ============================================================================
 /dist
 /tmp
 /out-tsc
 /bazel-out
+*.js.map
+*.d.ts
 
-# Node
+# ============================================================================
+# NODE & PACKAGE MANAGERS
+# ============================================================================
 /node_modules
 npm-debug.log
+npm-debug.log.*
 yarn-error.log
+yarn-error.log.*
+pnpm-debug.log
+pnpm-debug.log.*
+.pnpm-store/
+lerna-debug.log
 
-# IDEs and editors
+# ============================================================================
+# IDEs AND EDITORS
+# ============================================================================
 .idea/
 .project
 .classpath
@@ -19,26 +33,116 @@ yarn-error.log
 *.launch
 .settings/
 *.sublime-workspace
+*.sublime-project
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
 
-# Visual Studio Code
+# ============================================================================
+# VISUAL STUDIO CODE
+# ============================================================================
 .vscode/*
 !.vscode/settings.json
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
 !.vscode/mcp.json
-.history/*
+.history/
+.vscode-test/
 
-# Miscellaneous
+# ============================================================================
+# CLAUDE CODE (Local Dev Environment)
+# ============================================================================
+.claude/
+*.claude
+.claude-workspace/
+
+# ============================================================================
+# ANGULAR SPECIFIC
+# ============================================================================
 /.angular/cache
+/.angular/metadata.json
+angular.json.local
+.ng/
+.ng-*.log
+
+# ============================================================================
+# TESTING
+# ============================================================================
+/coverage
+/test-results
+*.lcov
+.nyc_output/
+.karma-runner.log
+testem.log
+__screenshots__/
+test-output/
+
+# ============================================================================
+# ENVIRONMENT & CONFIGURATION
+# ============================================================================
+.env
+.env.local
+.env.*.local
+!.env.example
+secrets.json
+*.pem
+*.key
+*.cert
+*.crt
+
+# ============================================================================
+# BUILD & CACHE
+# ============================================================================
 .sass-cache/
 /connect.lock
-/coverage
 /libpeerconnection.log
-testem.log
 /typings
-__screenshots__/
+.cache/
+.eslintcache
+.stylelintcache
 
-# System files
+# ============================================================================
+# SYSTEM & OS FILES
+# ============================================================================
 .DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+desktop.ini
 Thumbs.db
+*.bak
+*.tmp
+*.temp
+*.swp
+
+# ============================================================================
+# LOGS
+# ============================================================================
+logs/
+*.log
+*.log.*
+.npm/
+.yarn/cache/
+
+# ============================================================================
+# OPTIONAL NPM CACHE DIRECTORY
+# ============================================================================
+.npm
+
+# ============================================================================
+# OPTIONAL ESLINT CACHE
+# ============================================================================
+.eslintcache
+
+# ============================================================================
+# MISCELLANEOUS
+# ============================================================================
+.prettierignore-local
+.editorconfig.local
+tsconfig.app.json.local
+tsconfig.spec.json.local

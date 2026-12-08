@@ -18,9 +18,13 @@ export interface SocialLink {
   url: string;
 }
 
+// GitHub profile - usado para integración de proyectos públicos
+export const GITHUB_PROFILE = 'Strechtech';
+export const GITHUB_PROFILE_URL = 'https://github.com/Strechtech';
+
 // Redes. TODO: reemplazar urls dummy (#) por las reales.
 export const SOCIAL_LINKS: SocialLink[] = [
-  { label: 'GitHub', icon: faGithub, url: 'https://github.com/Strechtech' },
+  { label: 'GitHub', icon: faGithub, url: GITHUB_PROFILE_URL },
   { label: 'LinkedIn', icon: faLinkedin, url: 'https://www.linkedin.com/in/juan-pachacama-429a362b5' },
   { label: 'Email', icon: faEnvelope, url: 'https://mail.google.com/mail/?view=cm&fs=1&to=jpachacamasimbana@gmail.com' },
 ];
@@ -35,11 +39,11 @@ export interface StackIcon {
 export const HERO_STACK: StackIcon[] = [
   { label: 'Angular', icon: 'devicon-angular-plain', color: '#dd0031' },
   { label: 'React', icon: 'devicon-react-original', color: '#61dafb' },
-  { label: 'React Native (Expo)', icon: 'devicon-expo-original', color: '#ffffff' },
+  { label: 'Next.js', icon: 'devicon-nextjs-plain', color: '#000000' },
   { label: 'TypeScript', icon: 'devicon-typescript-plain', color: '#3178c6' },
   { label: 'Node.js', icon: 'devicon-nodejs-plain', color: '#5fa04e' },
+  { label: '.NET', icon: 'devicon-dotnetcore-plain', color: '#512bd4' },
   { label: 'Python', icon: 'devicon-python-plain', color: '#3776ab' },
-  { label: 'Solidity', icon: 'devicon-solidity-plain', color: '#7c7c7c' },
 ];
 
 export interface SkillGroup {
@@ -52,17 +56,22 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     category: 'Frontend',
     icon: faPalette,
-    items: ['React.js', 'Angular', 'React Native (Expo)', 'TypeScript', 'Tailwind CSS', 'DaisyUI', 'Figma'],
+    items: ['React.js', 'Angular', 'Next.js', 'React Native (Expo)', 'TypeScript', 'Tailwind CSS', 'DaisyUI', 'Figma'],
   },
   {
     category: 'Backend',
     icon: faServer,
-    items: ['Python', 'Node.js', 'Flask', 'REST APIs', 'Authentication', 'Database Integration'],
+    items: ['Python', 'Node.js', 'C#', '.NET', 'Flask', 'REST APIs', 'Authentication', 'Database Integration'],
   },
   {
     category: 'Databases',
     icon: faDatabase,
-    items: ['SQL Server', 'Oracle', 'MySQL', 'Query Optimization', 'PostGIS', 'Dynamic Queries'],
+    items: ['SQL Server', 'Oracle', 'MySQL', 'Query Optimization', 'PostGIS', 'Dynamic Queries', 'Cloud SQL'],
+  },
+  {
+    category: 'Cloud & DevOps',
+    icon: faRocket,
+    items: ['AWS (EC2, Lambda, S3)', 'Google Cloud Platform (GCP)', 'Docker', 'Git', 'CI/CD', 'Firebase', 'Supabase', 'N8N'],
   },
   {
     category: 'Blockchain',
@@ -73,11 +82,6 @@ export const SKILL_GROUPS: SkillGroup[] = [
     category: 'Data',
     icon: faChartColumn,
     items: ['SQL Analytics', 'Python', 'Apache Spark', 'Databricks'],
-  },
-  {
-    category: 'DevOps',
-    icon: faRocket,
-    items: ['Docker', 'Git', 'CI/CD', 'Firebase', 'Supabase', 'N8N'],
   },
 ];
 
@@ -115,6 +119,18 @@ export const PROJECTS: Project[] = [
       'Plataforma institucional con agentes IA (OpenAI API) para análisis y síntesis de reportes de calidad de parcelas. Stack: React + Vite, Supabase, Cloudflare Workers, Python (análisis de datos a escala).',
     tags: ['React', 'Vite', 'Tailwind CSS', 'OpenAI', 'Supabase', 'Cloudflare', 'Python'],
   },
+  {
+    name: 'Pawly',
+    description: '[Demo público - descripción por definir]',
+    tags: ['Demo', 'Proyecto Público', 'Mobile'],
+    url: '#',
+    repo: '#', // Reemplazar con URL de descarga APK
+  },
+  {
+    name: 'KIRU Analytics',
+    description: '[En desarrollo - descripción por definir]',
+    tags: ['Desarrollo', 'Analytics', 'Privado'],
+  },
 ];
 
 export interface Certification {
@@ -129,6 +145,12 @@ export const CERTIFICATIONS: Certification[] = [
   { name: 'Angular de cero a experto', issuer: 'Udemy', year: '2025', url: 'https://www.udemy.com/certificate/UC-aaddb287-fea9-4095-abe7-cde64a8cbc89/' },
   { name: 'Master en APIs RESTful con Node.js', issuer: 'Udemy', year: '2026', url: 'https://www.udemy.com/certificate/UC-2747e31d-8e8d-4b9f-a25b-e97fa9f6af16/' },
   { name: 'Master en Automatización con NBN', issuer: 'Udemy', year: '2026', url: 'https://www.udemy.com/certificate/UC-3327abcf-11eb-4cbb-858b-b163e5a49801/' },
+  { name: 'C# Fundamental', issuer: 'Microsoft', year: '2025' },
+  { name: 'Claude Code 101', issuer: 'Anthropic', year: '2025' },
+  { name: 'APIs con Python', issuer: 'Udemy', year: '2025' },
+  { name: 'NestJS - Construir APIs Escalables', issuer: 'Udemy', year: '2025' },
+  { name: 'Express.js y Node.js Avanzado', issuer: 'Udemy', year: '2025' },
+  { name: 'Oracle Database Fundamentals', issuer: 'Oracle', year: '2024' },
   { name: 'Data Analytics with AI', issuer: 'Sololearn', year: '2025' },
   { name: 'Generative AI in Practice', issuer: 'Sololearn', year: '2025'},
   { name: 'Smart Contract y Blockchain', issuer: 'Udemy', year: '2024' },
