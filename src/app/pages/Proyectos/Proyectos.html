@@ -2,47 +2,40 @@
   <div class="bg-grid absolute inset-0 -z-10"></div>
   <div class="glow-blob -z-10 -top-10 right-1/4 size-72 bg-primary opacity-10"></div>
 
-  <div class="mx-auto max-w-6xl">
+  <div class="mx-auto max-w-7xl">
     <!-- Header -->
     <div class="mb-16">
-      <p class="flex items-center gap-2 font-radioCanada text-sm font-medium uppercase tracking-wide text-primary mb-4">
-        <fa-icon [icon]="faFolderOpen"></fa-icon>
-        Proyectos
+      <p class="flex items-center gap-2 font-radioCanada text-sm font-medium uppercase tracking-widest text-primary mb-4">
+        <fa-icon [icon]="faFolderOpen" class="text-lg"></fa-icon>
+        Proyectos & Arquitectura
       </p>
-      <h1 class="font-redHatText text-4xl sm:text-5xl lg:text-6xl font-bold text-primary mb-4">
+      <h1 class="font-redHatText text-5xl sm:text-6xl lg:text-7xl font-bold text-primary mb-4">
         Trabajos seleccionados
       </h1>
-      <p class="font-radioCanada text-lg text-outline max-w-xl">
-        Proyectos que demuestran especialización en full stack, optimización y arquitectura escalable.
+      <p class="font-radioCanada text-base text-outline max-w-2xl leading-relaxed">
+        Proyectos que demuestran especialización en full stack, optimización de performance, arquitectura escalable y traducción técnica a nivel de negocio.
       </p>
     </div>
 
-    <!-- Filtros -->
-    <div class="mb-12 flex flex-wrap gap-3">
-      @for (filter of allFilters(); track filter) {
-        <app-chip
-          [label]="filter"
-          [selected]="activeFilter() === filter"
-          (selectedChange)="onFilterChange(filter)">
-        </app-chip>
-      }
+    <!-- Filtros de stack -->
+    <div class="mb-12 pb-8 border-b border-outline-variant">
+      <p class="font-radioCanada text-xs uppercase tracking-widest text-outline/60 mb-4 font-medium">Filtrar por stack</p>
+      <div class="flex flex-wrap gap-2">
+        @for (filter of allFilters(); track filter) {
+          <app-chip
+            [label]="filter"
+            [selected]="activeFilter() === filter"
+            (selectedChange)="onFilterChange(filter)">
+          </app-chip>
+        }
+      </div>
     </div>
 
     <!-- Grid de proyectos 3x3 -->
-    <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 mb-16">
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       @for (p of filteredProjects(); track p.name) {
-        <app-card [config]="{ image: p.image, title: p.name, description: p.description, tags: p.tags, link: p.url || p.repo, linkText: p.url ? 'Ver demo' : 'Ver repo' }"></app-card>
+        <app-card [config]="{ image: p.image, title: p.name, description: p.description, tags: p.tags, link: p.url || p.repo, linkText: p.url ? 'Ver demo' : 'Ver código' }"></app-card>
       }
-    </div>
-
-    <!-- CTA -->
-    <div class="text-center">
-      <p class="font-radioCanada text-sm uppercase tracking-wider text-outline mb-6">
-        ¿Quieres conocer más?
-      </p>
-      <a routerLink="/about" class="inline-block px-6 py-3 rounded-full bg-primary text-white font-radioCanada font-medium hover:bg-primary-container transition-colors">
-        Sobre mí
-      </a>
     </div>
   </div>
 </section>
