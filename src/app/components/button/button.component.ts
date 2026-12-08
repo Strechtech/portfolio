@@ -22,15 +22,15 @@ export class ButtonComponent {
   @Input() ariaLabel?: string;
 
   getButtonClass(): string {
-    const baseClass = 'px-6 py-3 rounded-lg font-radioCanada font-medium transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2';
+    const baseClass = 'px-6 py-3 rounded-full font-radioCanada font-medium transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-surface';
 
     const variants = {
-      primary: `${baseClass} bg-primary text-primary-on hover:bg-[#2817A8] active:bg-[#1f1080] focus:ring-primary`,
-      outlined: `${baseClass} border-2 border-outline text-primary hover:bg-primary hover:text-primary-on hover:border-primary active:bg-[#2817A8]`,
-      tonal: `${baseClass} bg-primary-container text-primary hover:bg-primary hover:text-primary-on active:bg-[#2817A8]`,
+      primary: `${baseClass} bg-primary text-white hover:bg-primary-container active:bg-[#2817A8] focus:ring-primary`,
+      outlined: `${baseClass} border-2 border-outline-variant text-primary hover:bg-primary hover:text-white hover:border-primary active:bg-[#2817A8]`,
+      tonal: `${baseClass} bg-secondary-container text-secondary hover:bg-secondary hover:text-white active:bg-[#004D47] focus:ring-secondary`,
     };
 
-    const disabledClass = this.disabled ? 'opacity-50 cursor-not-allowed' : '';
+    const disabledClass = this.disabled ? 'opacity-50 cursor-not-allowed pointer-events-none' : '';
 
     return `${variants[this.variant]} ${disabledClass}`;
   }

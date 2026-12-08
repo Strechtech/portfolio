@@ -27,10 +27,9 @@ export class Navbar {
 
   protected readonly links = [
     { label: 'Inicio', route: '/' },
-    { label: 'Resumen', route: '/about' },
-    { label: 'Skills', route: '/skills' },
     { label: 'Proyectos', route: '/proyectos' },
-    { label: 'Certificaciones', route: '/certificaciones' },
+    { label: 'Sobre mí', route: '/about' },
+    { label: 'Contacto', route: '/contact' },
   ];
 
   protected readonly query = signal('');

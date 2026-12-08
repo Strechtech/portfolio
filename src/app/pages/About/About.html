@@ -1,51 +1,46 @@
-<section class="relative isolate overflow-hidden bg-base-100 px-4 py-20 lg:py-28">
+<section class="relative isolate overflow-hidden bg-surface px-4 sm:px-6 py-20 lg:py-28">
   <div class="bg-grid absolute inset-0 -z-10"></div>
-  <div class="glow-blob -z-10 -top-10 right-1/4 size-72 bg-primary opacity-25"></div>
+  <div class="glow-blob -z-10 -top-10 right-1/4 size-72 bg-primary opacity-10"></div>
 
-  <div class="mx-auto max-w-4xl">
+  <div class="mx-auto max-w-6xl">
     <!-- Header -->
-    <p class="flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-primary">
+    <p class="font-radioCanada flex items-center gap-2 text-sm font-medium uppercase tracking-wide text-primary mb-4">
       <fa-icon [icon]="faUser"></fa-icon>
-      Resumen
+      Sobre mí
     </p>
-    <h1 class="mt-3 text-4xl font-bold sm:text-5xl">
-      Lo que hago como <span class="text-gradient">Full Stack Developer</span>
+    <h1 class="font-redHatText text-4xl sm:text-5xl lg:text-6xl font-bold text-primary mb-8">
+      Full Stack Developer especializado en optimización
     </h1>
 
     <!-- Bloque principal -->
-    <div class="ring-gradient card-lift mt-10 rounded-box border border-base-300/60 bg-base-200/60">
-      <div class="card-body">
-        <p class="text-lg leading-relaxed text-base-content/80">
-          Soy <span class="font-semibold text-base-content">Full Stack Developer</span> con 2+ años de experiencia. 
-          Construyo plataformas escalables, optimizo performance y aplico técnicas avanzadas en frontend y backend. 
-          Especializado en React, Python, y bases de datos SQL. Capacitado para guiar equipos de desarrollo 
-          en cada etapa del proyecto.
-        </p>
-      </div>
+    <div class="rounded-[12px] border border-outline-variant bg-surface-container p-8 mb-16">
+      <p class="font-radioCanada text-lg leading-relaxed text-outline">
+        Soy <span class="font-semibold text-primary">Full Stack Developer</span> con 2+ años de experiencia especializado en optimización de plataformas, arquitectura escalable y técnicas avanzadas de renderizado. Mi capacidad de traducir problemas técnicos al lenguaje de negocio me permite guiar equipos y tomar decisiones estratégicas en cada proyecto.
+      </p>
     </div>
 
-    <h2 class="mt-14 mb-6 text-xs font-semibold uppercase tracking-wider text-base-content/40">
+    <!-- Highlights -->
+    <h2 class="font-radioCanada text-xs font-medium uppercase tracking-wider text-outline mb-8">
       Cómo trabajo
     </h2>
 
-    <div class="grid gap-5 sm:grid-cols-3">
+    <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 mb-16">
       @for (h of highlights; track h.title) {
-        <div
-          class="card-lift group rounded-box border border-base-300/60 bg-base-200/60 p-6">
-          <div
-            class="grid size-12 place-items-center rounded-field bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-content">
-            <fa-icon [icon]="h.icon" class="text-xl"></fa-icon>
+        <div class="rounded-[12px] border border-outline-variant bg-surface-container p-6 hover:border-primary transition-colors duration-300">
+          <div class="grid size-12 place-items-center rounded-[8px] bg-primary text-white mb-4">
+            <fa-icon [icon]="h.icon" class="text-lg"></fa-icon>
           </div>
-          <h3 class="mt-4 font-semibold">{{ h.title }}</h3>
-          <p class="mt-2 text-sm leading-relaxed text-base-content/65">{{ h.text }}</p>
+          <h3 class="font-redHatText font-bold text-primary mb-2">{{ h.title }}</h3>
+          <p class="font-radioCanada text-sm leading-relaxed text-outline">{{ h.text }}</p>
         </div>
       }
     </div>
 
-    <div class="mt-12 flex justify-end">
-      <a routerLink="/skills" class="btn btn-primary gap-2">
-        Ver skills
-        <fa-icon [icon]="faArrowRight"></fa-icon>
+    <!-- CTA -->
+    <div class="flex justify-end">
+      <a routerLink="/proyectos" class="inline-block px-6 py-3 rounded-full bg-primary text-white font-radioCanada font-medium hover:bg-primary-container transition-colors">
+        Ver proyectos
+        <fa-icon [icon]="faArrowRight" class="ml-2"></fa-icon>
       </a>
     </div>
   </div>

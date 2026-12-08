@@ -18,7 +18,7 @@ export interface CardConfig {
     <div [class]="getCardClass()">
       <!-- Imagen (opcional) -->
       @if (config.image) {
-        <div class="mb-4 h-40 w-full overflow-hidden rounded-lg bg-surface-container">
+        <div class="mb-4 h-40 w-full overflow-hidden rounded-[12px] bg-surface-container">
           <img [src]="config.image" [alt]="config.title" class="h-full w-full object-cover">
         </div>
       }
@@ -58,6 +58,6 @@ export class CardComponent {
   @Input() config!: CardConfig;
 
   getCardClass(): string {
-    return 'flex flex-col rounded-lg border border-outline-variant bg-surface p-5 shadow-subtle hover:shadow-md transition-all duration-300';
+    return 'flex flex-col rounded-[12px] border border-outline-variant bg-surface p-5 hover:border-primary transition-all duration-300';
   }
 }
