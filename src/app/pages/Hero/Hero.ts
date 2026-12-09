@@ -39,7 +39,7 @@ export class Hero {
 
   // Stats dinámicos con traducción
   protected readonly stats = [
-    { value: '2+', key: 'hero.stats.experience' },
+    { value: '3', key: 'hero.stats.experience' },
     { value: '4', key: 'hero.stats.projects' },
     { value: '3', key: 'hero.stats.stackAreas' },
   ];
