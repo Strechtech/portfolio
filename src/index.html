@@ -6,7 +6,10 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
-  
+
+  <!-- LCP: avatar del Hero (ruta lazy). Preload lo baja antes de parsear el bundle. -->
+  <link rel="preload" as="image" href="/images/avatar.webp" fetchpriority="high">
+
   <!-- SEO base (dinámico por ruta en runtime) -->
   <meta name="description" content="Full Stack Developer. Optimización de plataformas, técnicas de renderizado y puente entre lo técnico y el negocio.">
   <meta name="theme-color" content="#0a0a0f">
@@ -18,6 +21,11 @@
   <meta property="og:description" content="Full Stack Developer. Optimización de plataformas, técnicas de renderizado y puente entre lo técnico y el negocio.">
   <meta property="og:url" content="https://strechtech.dev/">
   
+  <!-- Google Fonts: Red Hat Text, Radio Canada Big, Fira Code -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@400;500;600;700&family=Radio+Canada+Big:wght@400;500;600;700&family=Fira+Code:wght@400;500;600;700&display=swap">
+
   <!-- devicon -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css"

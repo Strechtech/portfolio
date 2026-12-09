@@ -6,8 +6,8 @@ export const routeFade = trigger('routeFade', [
     query(
       ':enter',
       [
-        style({ opacity: 0, transform: 'translateY(16px)' }),
-        animate('400ms ease-out', style({ opacity: 1, transform: 'none' })),
+        style({ opacity: 0, transform: 'translateY(8px)' }),
+        animate('250ms ease-out', style({ opacity: 1, transform: 'none' })),
       ],
       { optional: true }
     ),

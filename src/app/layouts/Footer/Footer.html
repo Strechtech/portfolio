@@ -1,62 +1,61 @@
-@defer (on viewport; when footerVisible()) {
-  <footer class="border-t border-base-300/60 bg-base-200/40">
-    <div class="mx-auto max-w-6xl px-4 py-14">
+@defer (on viewport) {
+  <footer class="border-t border-outline-variant bg-surface-container">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 py-14">
       <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr]">
         <!-- Marca -->
         <div>
-          <a routerLink="/" class="flex items-center gap-2 text-lg font-bold tracking-tight" aria-label="Ir a inicio">
-            <span class="grid size-8 place-items-center rounded-lg bg-primary/15 text-primary">
+          <a routerLink="/" class="flex items-center gap-2 font-redHatText text-lg font-bold text-primary" aria-label="Home">
+            <span class="grid size-8 place-items-center rounded-[8px] bg-primary text-white">
               <fa-icon [icon]="faCode"></fa-icon>
             </span>
-            <span class="text-gradient">Strechtech</span>
+            Strechtech
           </a>
-          <p class="mt-4 max-w-xs text-sm leading-relaxed text-base-content/60">
-            Full Stack Developer. Optimización de plataformas, técnicas de renderizado y puente
-            entre lo técnico y el negocio.
+          <p class="font-radioCanada mt-4 max-w-xs text-sm leading-relaxed text-outline">
+            {{ 'footer.description' | translate }}
           </p>
-          <div class="mt-5 flex items-center gap-1">
-            @defer (on viewport) {
-              @for (s of socials; track s.label) {
-                <a
-                  [href]="s.url"
-                  [attr.aria-label]="s.label"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-ghost btn-circle btn-sm text-base-content/60 hover:text-primary">
-                  <fa-icon [icon]="s.icon"></fa-icon>
-                </a>
-              }
-            } @placeholder {
-              <div class="flex gap-1">
-                @for (s of socials; track s.label) {
-                  <div class="skeleton w-8 h-8 rounded-full"></div>
-                }
-              </div>
+          <div class="mt-5 flex items-center gap-2">
+            @for (s of socials; track s.label) {
+              <a
+                [href]="s.url"
+                [attr.aria-label]="s.label"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="grid size-10 place-items-center rounded-full border border-outline-variant text-outline">
+                <fa-icon [icon]="s.icon" class="text-base"></fa-icon>
+              </a>
             }
           </div>
         </div>
 
         <!-- Navegación -->
-        <nav class="flex flex-col gap-2" aria-label="Navegación del footer">
-          <h2 class="mb-1 text-xs font-semibold uppercase tracking-wider text-base-content/40">
-            Navegación
+        <nav class="flex flex-col gap-3" aria-label="Navigation">
+          <h2 class="font-radioCanada text-xs font-medium uppercase tracking-wider text-outline">
+            {{ 'footer.navigation' | translate }}
           </h2>
-          @for (l of links; track l.route) {
-            <a [routerLink]="l.route" class="text-sm text-base-content/70 transition-colors hover:text-primary">
+          @for (l of links(); track l.route) {
+            <a [routerLink]="l.route" class="font-radioCanada text-sm text-outline">
               {{ l.label }}
             </a>
           }
         </nav>
 
+        <!-- Recursos -->
+        <nav class="flex flex-col gap-3" aria-label="Resources">
+          <h2 class="font-radioCanada text-xs font-medium uppercase tracking-wider text-outline">
+            {{ 'footer.resources' | translate }}
+          </h2>
+          <a href="#" class="font-radioCanada text-sm text-outline">GitHub</a>
+          <a href="#" class="font-radioCanada text-sm text-outline">LinkedIn</a>
+          <a href="#" class="font-radioCanada text-sm text-outline">Email</a>
+        </nav>
       </div>
 
-      <div
-        class="mt-10 flex flex-col items-center justify-between gap-3 border-t border-base-300/60 pt-6 text-xs text-base-content/50 sm:flex-row">
-        <p>© {{ year }} Strechtech. Todos los derechos reservados.</p>
-        <p>Construido con Angular · Tailwind · DaisyUI</p>
+      <div class="font-radioCanada mt-10 flex flex-col items-center justify-between gap-3 border-t border-outline-variant pt-6 text-xs text-outline sm:flex-row">
+        <p>{{ 'footer.rights' | translate }}</p>
+        <p>{{ 'footer.builtWith' | translate }}</p>
       </div>
     </div>
   </footer>
 } @placeholder {
-  <div class="border-t border-base-300/60 bg-base-200/40 h-32"></div>
+  <div class="border-t border-outline-variant bg-surface-container h-32"></div>
 }
