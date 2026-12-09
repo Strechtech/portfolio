@@ -4,10 +4,12 @@ import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { faArrowUpRightFromSquare } from '@fortawesome/free-solid-svg-icons';
 import { faEnvelope } from '@fortawesome/free-solid-svg-icons';
 import { CERT_ICON, CERTIFICATIONS, SOCIAL_LINKS } from '../../data/portfolio';
+import { I18nService } from '../../services/i18n.service';
+import { TranslatePipe } from '../../pipes/translate.pipe';
 
 @Component({
   selector: 'app-certificaciones',
-  imports: [FaIconComponent],
+  imports: [FaIconComponent, TranslatePipe],
   templateUrl: './Certificaciones.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -24,4 +26,6 @@ export class Certificaciones {
 
   // Email para el CTA de contacto (cierre del flujo).
   protected readonly contactUrl = SOCIAL_LINKS.find((s) => s.label === 'Email')?.url ?? '#';
+
+  constructor(public readonly i18n: I18nService) {}
 }

@@ -4,14 +4,14 @@
       <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr]">
         <!-- Marca -->
         <div>
-          <a routerLink="/" class="flex items-center gap-2 font-redHatText text-lg font-bold text-primary" aria-label="Ir a inicio">
+          <a routerLink="/" class="flex items-center gap-2 font-redHatText text-lg font-bold text-primary" aria-label="Home">
             <span class="grid size-8 place-items-center rounded-[8px] bg-primary text-white">
               <fa-icon [icon]="faCode"></fa-icon>
             </span>
             Strechtech
           </a>
           <p class="font-radioCanada mt-4 max-w-xs text-sm leading-relaxed text-outline">
-            Full Stack Developer especializado en optimización de plataformas y arquitectura escalable.
+            {{ 'footer.description' | translate }}
           </p>
           <div class="mt-5 flex items-center gap-2">
             @for (s of socials; track s.label) {
@@ -28,11 +28,11 @@
         </div>
 
         <!-- Navegación -->
-        <nav class="flex flex-col gap-3" aria-label="Navegación del footer">
+        <nav class="flex flex-col gap-3" aria-label="Navigation">
           <h2 class="font-radioCanada text-xs font-medium uppercase tracking-wider text-outline">
-            Navegación
+            {{ 'footer.navigation' | translate }}
           </h2>
-          @for (l of links; track l.route) {
+          @for (l of links(); track l.route) {
             <a [routerLink]="l.route" class="font-radioCanada text-sm text-outline">
               {{ l.label }}
             </a>
@@ -40,9 +40,9 @@
         </nav>
 
         <!-- Recursos -->
-        <nav class="flex flex-col gap-3" aria-label="Recursos">
+        <nav class="flex flex-col gap-3" aria-label="Resources">
           <h2 class="font-radioCanada text-xs font-medium uppercase tracking-wider text-outline">
-            Recursos
+            {{ 'footer.resources' | translate }}
           </h2>
           <a href="#" class="font-radioCanada text-sm text-outline">GitHub</a>
           <a href="#" class="font-radioCanada text-sm text-outline">LinkedIn</a>
@@ -51,8 +51,8 @@
       </div>
 
       <div class="font-radioCanada mt-10 flex flex-col items-center justify-between gap-3 border-t border-outline-variant pt-6 text-xs text-outline sm:flex-row">
-        <p>© {{ year }} Strechtech. Todos los derechos reservados.</p>
-        <p>Construido con Angular · Tailwind · TypeScript</p>
+        <p>{{ 'footer.rights' | translate }}</p>
+        <p>{{ 'footer.builtWith' | translate }}</p>
       </div>
     </div>
   </footer>

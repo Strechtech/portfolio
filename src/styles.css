@@ -75,6 +75,13 @@
   --color-error: oklch(68% 0.2 22);
   --color-error-content: oklch(98% 0.01 22);
 
+  --color-surface: #1a1625;
+  --color-surface-container: #2a2435;
+  --color-surface-variant: #3a3445;
+  --color-outline: #9b98a8;
+  --color-outline-variant: #5a5765;
+  --color-tertiary: oklch(72% 0.14 60);
+
   --radius-selector: 0.75rem;
   --radius-field: 0.625rem;
   --radius-box: 1rem;
@@ -106,6 +113,13 @@
   --color-accent-content: oklch(99% 0.01 60);
   --color-neutral: oklch(28% 0.015 270);
   --color-neutral-content: oklch(98% 0.005 270);
+
+  --color-surface: #FCF8FF;
+  --color-surface-container: #F0ECF9;
+  --color-surface-variant: #EEE9F2;
+  --color-outline: #777587;
+  --color-outline-variant: #C7C4D8;
+  --color-tertiary: oklch(60% 0.14 30);
 
   --radius-selector: 0.75rem;
   --radius-field: 0.625rem;

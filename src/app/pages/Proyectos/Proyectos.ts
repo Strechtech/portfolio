@@ -1,22 +1,19 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
-import { faArrowUpRightFromSquare, faFolderOpen } from '@fortawesome/free-solid-svg-icons';
-import { faGithub } from '@fortawesome/free-brands-svg-icons';
+import { faFolderOpen } from '@fortawesome/free-solid-svg-icons';
 import { PROJECTS } from '../../data/portfolio';
-import { ChipComponent } from '../../components/chip/chip.component';
 import { CardComponent } from '../../components/card/card.component';
+import { I18nService } from '../../services/i18n.service';
+import { TranslatePipe } from '../../pipes/translate.pipe';
 
 @Component({
   selector: 'app-proyectos',
-  imports: [RouterLink, FaIconComponent, ChipComponent, CardComponent],
+  imports: [FaIconComponent, CardComponent, TranslatePipe],
   templateUrl: './Proyectos.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Proyectos {
   readonly projects = PROJECTS;
-  protected readonly faArrowUpRightFromSquare = faArrowUpRightFromSquare;
-  protected readonly faGithub = faGithub;
   protected readonly faFolderOpen = faFolderOpen;
 
   protected readonly filters = signal<string[]>(['Todos']);
@@ -34,6 +31,8 @@ export class Proyectos {
     if (active === 'Todos') return this.projects;
     return this.projects.filter((p) => p.tags.includes(active));
   });
+
+  constructor(public readonly i18n: I18nService) {}
 
   protected onFilterChange(filter: string): void {
     this.activeFilter.set(filter);

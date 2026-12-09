@@ -1,0 +1,53 @@
+{
+  "navbar": {
+    "inicio": "Home",
+    "proyectos": "Projects",
+    "skills": "Skills",
+    "certificaciones": "Certifications",
+    "language": "Language"
+  },
+  "hero": {
+    "title": "Full Stack Specialist",
+    "subtitle": "I transform ideas into scalable solutions with clean architecture, performance optimization, and technical translation of business requirements.",
+    "cta": "View Projects",
+    "stackTitle": "Stack & Ecosystem"
+  },
+  "projects": {
+    "header": "Projects & Architecture",
+    "title": "Completed Works",
+    "description": "Projects demonstrating expertise in full stack development, performance optimization, scalable architecture, and technical translation at business level.",
+    "viewMore": "View More"
+  },
+  "skills": {
+    "header": "Technical Skills",
+    "title": "Full Stack & Architecture",
+    "description": "Comprehensive mastery of modern technologies, from responsive frontend to scalable backends with efficient data management.",
+    "categories": {
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "databases": "Databases",
+      "cloud": "Cloud & DevOps",
+      "blockchain": "Blockchain",
+      "data": "Data"
+    }
+  },
+  "certifications": {
+    "header": "Certifications & Education",
+    "title": "Continuous Learning",
+    "description": "Certifications from leading technology providers, demonstrating expertise in current tools and methodologies.",
+    "visitCertificate": "View Certificate"
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "followMe": "Follow Me",
+    "contact": "Contact"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "Error",
+    "back": "Back",
+    "close": "Close",
+    "yes": "Yes",
+    "no": "No"
+  }
+}

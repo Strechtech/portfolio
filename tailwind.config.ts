@@ -9,39 +9,20 @@ export default {
     extend: {
       // Colores personalizados Figma
       colors: {
-        // Primario (Azul Índigo)
-        primary: {
-          DEFAULT: '#3625CD',
-          container: '#5046E5',
-          on: '#FFFFFF',
-        },
-        // Secundario (Verde Azulado)
-        secondary: {
-          DEFAULT: '#006A61',
-          container: '#8BF2E4',
-          on: '#FFFFFF',
-        },
-        // Terciario (Naranja)
-        tertiary: {
-          DEFAULT: '#7E3000',
-          container: '#FFB58B',
-          on: '#FFFFFF',
-        },
-        // Superficie
-        surface: {
-          DEFAULT: '#FCF8FF',
-          container: '#F0ECF9',
-          variant: '#EEE9F2',
-        },
-        // Contornos
-        outline: {
-          DEFAULT: '#777587',
-          variant: '#C7C4D8',
-        },
-        // Estados
-        success: '#15803D',
-        error: '#BA1A1A',
-        warning: '#FFA500',
+        // Colores vinculados a temas DaisyUI
+        primary: 'oklch(var(--color-primary))',
+        'primary-content': 'oklch(var(--color-primary-content))',
+        secondary: 'oklch(var(--color-secondary))',
+        'secondary-content': 'oklch(var(--color-secondary-content))',
+        tertiary: 'oklch(var(--color-tertiary))',
+        surface: 'var(--color-surface)',
+        'surface-container': 'var(--color-surface-container)',
+        'surface-variant': 'var(--color-surface-variant)',
+        outline: 'var(--color-outline)',
+        'outline-variant': 'var(--color-outline-variant)',
+        success: 'oklch(var(--color-success))',
+        error: 'oklch(var(--color-error))',
+        warning: 'oklch(var(--color-warning))',
       },
 
       // Fuentes personalizadas
@@ -104,6 +85,6 @@ export default {
     utils: true,
     logs: true,
     themeRoot: ':root',
-    themes: ['light', 'dark'],
+    themes: ['lumen', 'noir'],
   },
 } satisfies Config;

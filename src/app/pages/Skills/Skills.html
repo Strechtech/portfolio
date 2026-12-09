@@ -7,13 +7,13 @@
     <div class="mb-16">
       <p class="flex items-center gap-2 font-radioCanada text-sm font-medium uppercase tracking-widest text-primary mb-4">
         <fa-icon [icon]="faLayerGroup"></fa-icon>
-        Skills
+        {{ 'skills.header' | translate }}
       </p>
       <h1 class="font-redHatText text-4xl sm:text-5xl lg:text-6xl font-bold text-primary mb-4">
-        Stack y <span class="text-gradient">tecnologías</span> por área
+        {{ 'skills.title' | translate }}
       </h1>
       <p class="font-radioCanada text-base text-outline max-w-xl leading-relaxed">
-        Herramientas con las que diseño, construyo y optimizo de extremo a extremo.
+        {{ 'skills.description' | translate }}
       </p>
     </div>
 
@@ -44,11 +44,11 @@
     <div class="mt-16 flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center">
       <div>
         <p class="font-radioCanada text-sm font-medium text-outline">
-          Explora mis proyectos implementando estas tecnologías
+          {{ 'skills.ctaText' | translate }}
         </p>
       </div>
       <a routerLink="/proyectos" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-white font-radioCanada font-medium">
-        Ver proyectos
+        {{ 'skills.ctaButton' | translate }}
         <fa-icon [icon]="faArrowRight"></fa-icon>
       </a>
     </div>

@@ -6,13 +6,13 @@
     <!-- Header -->
     <p class="flex items-center gap-2 font-radioCanada text-sm font-medium uppercase tracking-widest text-primary mb-4">
       <fa-icon [icon]="certIcon"></fa-icon>
-      Certificaciones & Reconocimientos
+      {{ 'certifications.header' | translate }}
     </p>
     <h1 class="font-redHatText text-4xl sm:text-5xl lg:text-6xl font-bold text-primary mb-4">
-      Credenciales que <span class="text-gradient">respaldan</span> el expertise
+      {{ 'certifications.title' | translate }}
     </h1>
     <p class="font-radioCanada text-base text-outline max-w-xl leading-relaxed mb-16">
-      Formación profesional y acreditaciones que validan el dominio técnico. Completadas en {{ currentYear }}.
+      {{ 'certifications.description' | translate }} {{ 'certifications.completedIn' | translate }} {{ currentYear }}.
     </p>
 
     <!-- Certificados Grid -->
@@ -89,7 +89,7 @@
       </p>
       <a [href]="contactUrl" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-white font-radioCanada font-medium">
         <fa-icon [icon]="faEnvelope"></fa-icon>
-        Contactar
+        {{ 'footer.contact' | translate }}
       </a>
     </div>
   </div>

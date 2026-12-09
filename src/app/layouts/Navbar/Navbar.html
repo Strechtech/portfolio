@@ -1,52 +1,61 @@
 <nav class="sticky top-0 z-50 border-b border-outline-variant bg-surface/95 backdrop-blur px-4 sm:px-6 py-3 shadow-sm">
   <div class="mx-auto max-w-7xl flex items-center justify-center gap-8">
-
-    <!-- Logo izquierda -->
+    <!-- Logo -->
     <a
       routerLink="/"
       class="absolute left-4 sm:left-6 flex items-center gap-2 font-redHatText font-bold text-base sm:text-lg text-primary shrink-0"
-      aria-label="Ir a inicio">
+      aria-label="Home">
       <span class="grid size-8 place-items-center rounded-[8px] bg-primary text-white">
         <fa-icon [icon]="faCode" class="text-sm"></fa-icon>
       </span>
       <span class="hidden sm:inline text-sm">Strechtech</span>
     </a>
 
-    <!-- Nav links centrado desktop -->
+    <!-- Desktop Nav -->
     <div class="hidden lg:flex items-center gap-1">
-      @for (l of links; track l.route) {
+      @for (l of links(); track l.route) {
         <a
           [routerLink]="l.route"
           [routerLinkActive]="'bg-primary/10 text-primary font-semibold'"
           [routerLinkActiveOptions]="{ exact: l.route === '/' }"
-          class="font-radioCanada text-sm text-outline/80 px-3 py-2 rounded-lg duration-200"
-        >{{ l.label }}</a>
+          class="font-radioCanada text-sm text-outline/80 px-3 py-2 rounded-lg duration-200">
+          {{ l.label }}
+        </a>
       }
     </div>
 
-    <!-- Toggle tema + Menú móvil derecha -->
+    <!-- Right Controls -->
     <div class="absolute right-4 sm:right-6 flex items-center gap-2">
-      <!-- Toggle tema -->
-      <label class="swap swap-rotate px-2 py-1 rounded-lg cursor-pointer" aria-label="Cambiar tema">
+      <!-- Language Selector -->
+      <div class="dropdown dropdown-end">
+        <button tabindex="0" class="btn btn-ghost btn-circle btn-sm">
+          <fa-icon [icon]="faGlobe" class="text-lg text-outline"></fa-icon>
+        </button>
+        <ul tabindex="0" class="dropdown-content z-10 menu p-2 shadow bg-surface border border-outline-variant rounded-lg w-32">
+          <li><a (click)="setLanguage('es')">Español</a></li>
+          <li><a (click)="setLanguage('en')">English</a></li>
+        </ul>
+      </div>
+
+      <!-- Theme Toggle -->
+      <label class="swap swap-rotate px-2 py-1 rounded-lg cursor-pointer">
         <input type="checkbox" [checked]="darkMode()" (change)="toggleTheme()" />
         <fa-icon [icon]="faMoon" class="swap-off text-lg text-outline"></fa-icon>
         <fa-icon [icon]="faSun" class="swap-on text-lg text-primary"></fa-icon>
       </label>
 
-      <!-- Menú móvil -->
+      <!-- Mobile Menu -->
       <div class="dropdown dropdown-end lg:hidden">
-        <button class="btn btn-ghost btn-circle btn-sm" aria-label="Abrir menú">
+        <button tabindex="0" class="btn btn-ghost btn-circle btn-sm">
           <fa-icon [icon]="faBars" class="text-outline text-base"></fa-icon>
         </button>
-        <ul class="dropdown-content menu bg-surface border border-outline-variant rounded-[12px] w-56 p-2 shadow-lg">
-          @for (l of links; track l.route) {
-            <li>
-              <a
-                [routerLink]="l.route"
-                class="font-radioCanada text-sm"
-              >{{ l.label }}</a>
-            </li>
+        <ul tabindex="0" class="dropdown-content z-10 menu p-2 shadow bg-surface border border-outline-variant rounded-lg w-56">
+          @for (l of links(); track l.route) {
+            <li><a [routerLink]="l.route">{{ l.label }}</a></li>
           }
+          <li class="divider my-1"></li>
+          <li><a (click)="setLanguage('es')">Español</a></li>
+          <li><a (click)="setLanguage('en')">English</a></li>
         </ul>
       </div>
     </div>
